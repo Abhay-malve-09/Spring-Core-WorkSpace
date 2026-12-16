@@ -1,0 +1,25 @@
+package com.rays.autowiring.byType;
+
+public class Inventory {
+
+	private int bookStock;
+
+	public int getBookStock() {
+		return bookStock;
+	}
+
+	public void setBookStock(int bookStock) {
+		this.bookStock = bookStock;
+	}
+	
+	public int sold(int items) {
+		
+		if(items > this.bookStock) {
+			throw new RuntimeException("out of stock");
+		}
+		
+		this.bookStock = this.bookStock - items;
+		
+		return this.bookStock;
+	}
+}
